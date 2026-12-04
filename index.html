@@ -1,36 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Typing Speed Game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Test and improve your typing speed with TypeMaster. Track WPM, accuracy and personal bests.">
+  <title>TypeMaster — Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Difficulty selection -->
-    <label for="difficulty">Select Difficulty:</label>
-    <select id="difficulty">
-        <option value="easy">Easy</option>
-        <option value="medium" selected>Medium</option>
-        <option value="hard">Hard</option>
-    </select>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TypeMaster home">
+        <span class="brand-mark">T</span>
+        <span>Type<span class="brand-accent">Master</span></span>
+      </a>
 
-    <!-- Dark mode toggle -->
-    <button id="dark-mode-toggle">🌙 Dark Mode</button>
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label">Light mode</span>
+      </button>
+    </header>
 
-    <!-- Game area -->
-    <h1>Typing Speed Game</h1>
-    <div id="word-display"></div>
-    <input type="text" id="word-input" placeholder="Type the word..." />
-    <button id="start-button">Start Game</button>
-    <p id="timer-display">Time: 10</p>
-    <p id="score-display">Score: 0</p>
-    <!--Progress feature-->
-    <div id="progress-container">
-        <progress id="progress-bar" value="0" max="100"></progress>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">TYPING PERFORMANCE</p>
+        <h1>Find your typing <span>flow.</span></h1>
+        <p class="subtitle">A little practice every day makes a big difference.</p>
+      </section>
+
+      <section class="test-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">YOUR SESSION</p>
+            <h2>Typing test</h2>
+          </div>
+          <span class="status-pill" id="game-status">Ready</span>
+        </div>
+
+        <div class="settings-row">
+          <label class="setting">
+            <span>Duration</span>
+            <select id="duration-select">
+              <option value="15">15 seconds</option>
+              <option value="30" selected>30 seconds</option>
+              <option value="60">60 seconds</option>
+              <option value="120">120 seconds</option>
+            </select>
+          </label>
+
+          <label class="setting">
+            <span>Difficulty</span>
+            <select id="difficulty-select">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+
+          <button class="text-button" id="new-test-button" type="button">
+            ↻ New test
+          </button>
+        </div>
+
+        <div class="stats-grid" aria-live="polite">
+          <div class="stat-box">
+            <span class="stat-label">Time left</span>
+            <strong id="time-value">30<span class="stat-unit">s</span></strong>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-label">WPM</span>
+            <strong id="wpm-value">0</strong>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-label">Accuracy</span>
+            <strong id="accuracy-value">100<span class="stat-unit">%</span></strong>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-label">Words</span>
+            <strong id="words-value">0</strong>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="prompt-panel">
+          <div class="prompt-topline">
+            <span>TYPE THE WORD SHOWN BELOW</span>
+            <span id="word-counter">Word 1</span>
+          </div>
+
+          <div class="word-display" id="word-display">ready</div>
+
+          <label class="sr-only" for="word-input">
+            Type the displayed word
+          </label>
+
+          <input
+            id="word-input"
+            type="text"
+            placeholder="Click Start test to begin..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            disabled
+          >
+
+          <p class="input-hint" id="input-hint">
+            Press Start test, then type each word and press Space or Enter.
+          </p>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-button" id="start-button" type="button">
+            Start test
+          </button>
+
+          <button class="secondary-button" id="reset-button" type="button">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="info-card">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">YOUR PROGRESS</p>
+              <h2>Personal best</h2>
+            </div>
+            <span class="trophy">🏆</span>
+          </div>
+
+          <div class="best-score">
+            <strong id="best-wpm">—</strong>
+            <span>WPM</span>
+          </div>
+
+          <p class="muted" id="best-detail">
+            Complete a test to set your personal best.
+          </p>
+        </article>
+
+        <article class="info-card history-card">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">RECENT SESSIONS</p>
+              <h2>Typing history</h2>
+            </div>
+
+            <button class="text-button small" id="clear-history-button" type="button">
+              Clear
+            </button>
+          </div>
+
+          <div id="history-list" class="history-list">
+            <p class="empty-state">
+              Your completed tests will appear here.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>TypeMaster · Practice consistently. Improve gradually.</p>
+    </footer>
+  </div>
+
+  <div
+    class="modal-backdrop hidden"
+    id="result-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="result-title"
+  >
+    <div class="result-modal">
+      <button class="modal-close" id="close-result-button" type="button">
+        ×
+      </button>
+
+      <p class="eyebrow">SESSION COMPLETE</p>
+      <h2 id="result-title">Nice work!</h2>
+
+      <p class="result-message" id="result-message">
+        Here is your typing summary.
+      </p>
+
+      <div class="result-stats">
+        <div>
+          <strong id="result-wpm">0</strong>
+          <span>WPM</span>
+        </div>
+
+        <div>
+          <strong id="result-accuracy">100%</strong>
+          <span>Accuracy</span>
+        </div>
+
+        <div>
+          <strong id="result-words">0</strong>
+          <span>Words</span>
+        </div>
+      </div>
+
+      <button class="primary-button full-width" id="try-again-button" type="button">
+        Try again
+      </button>
     </div>
-    
-
-    <script src="script.js"></script>
+  </div>
 </body>
 </html>
